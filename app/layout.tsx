@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 
 import { GlobalHeader } from "@/components/GlobalHeader";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
-import { defaultLocale, isLocale, localeDetails } from "@/i18n/config";
+import { defaultLocale, localeDetails } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import "./globals.css";
@@ -19,16 +18,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const requestHeaders = await headers();
-  const requestedLocale = requestHeaders.get("x-di-locale");
-  const locale = isLocale(requestedLocale) ? requestedLocale : defaultLocale;
-  const dictionary = await getDictionary(locale);
-  const direction = localeDetails[locale].dir;
+  const dictionary = await getDictionary(defaultLocale);
+  const { dir } = localeDetails[defaultLocale];
 
   return (
-    <html lang={locale} dir={direction}>
+    <html lang={defaultLocale} dir={dir}>
       <body>
-        <I18nProvider locale={locale} dictionary={dictionary}>
+        <I18nProvider locale={defaultLocale} dictionary={dictionary}>
           <GlobalHeader />
           {children}
         </I18nProvider>
