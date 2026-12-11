@@ -15,10 +15,12 @@ const nextConfig: NextConfig = {
   },
 
   async rewrites() {
+    // Only localize page URLs. Vercel serves analytics at nested paths.
     return [
+      { source: "/", destination: `/${defaultLocale}` },
       {
-        source: "/:path*",
-        destination: `/${defaultLocale}/:path*`,
+        source: "/:page",
+        destination: `/${defaultLocale}/:page`,
       },
     ];
   },

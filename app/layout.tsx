@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import { GlobalHeader } from "@/components/GlobalHeader";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
@@ -28,6 +29,7 @@ export default async function RootLayout({
           <GlobalHeader />
           {children}
         </I18nProvider>
+        <Analytics />
       </body>
     </html>
   );
